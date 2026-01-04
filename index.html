@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kế Hoạch Du Lịch Hà Nội</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .slide {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+
+        .slide-enter {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .slide-exit {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .nav-btn {
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .progress-dot {
+            transition: all 0.3s ease;
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full">
+    <div id="app" class="h-full w-full overflow-auto"></div>
+    <script>
+        const defaultConfig = {
+            main_title: "KẾ HOẠCH DU LỊCH HÀ NỘI",
+            traveler_name: "[Tên của bạn]",
+            date_range: "10/01/2026 – 14/01/2026",
+            background_color: "#f0f4f8",
+            primary_color: "#1e40af",
+            accent_color: "#dc2626",
+            text_color: "#1f2937",
+            card_background: "#ffffff",
+            font_family: "system-ui",
+            font_size: 16
+        };
+
+        let config = { ...defaultConfig };
+        let currentSlide = 0;
+
+        const slides = [
+            {
+                title: "Tiêu đề",
+                content: (cfg) => `
+          <div class="text-center space-y-8">
+            <div class="text-6xl mb-8">🏯</div>
+            <h1 class="text-5xl font-bold mb-6" style="color: ${cfg.primary_color}">${cfg.main_title}</h1>
+            <div class="text-2xl mb-4" style="color: ${cfg.text_color}">${cfg.date_range}</div>
+            <div class="text-xl" style="color: ${cfg.text_color}">Người thực hiện: ${cfg.traveler_name}</div>
+            <div class="mt-8 text-4xl">🌅</div>
+            <p class="text-lg italic" style="color: ${cfg.text_color}">Hồ Gươm vào sáng sớm mùa đông</p>
+          </div>
+        `
+            },
+            {
+                title: "Tổng quan lịch trình",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-8 text-center" style="color: ${cfg.primary_color}">Tổng Quan Lịch Trình</h2>
+          <div class="space-y-4 max-w-3xl mx-auto">
+            <div class="flex items-start p-4 rounded-lg" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+              <span class="text-3xl mr-4">📍</span>
+              <div>
+                <strong style="color: ${cfg.primary_color}">Ngày 10:</strong>
+                <span style="color: ${cfg.text_color}"> Đến Hà Nội – Phố cổ & Hồ Gươm</span>
+              </div>
+            </div>
+            <div class="flex items-start p-4 rounded-lg" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+              <span class="text-3xl mr-4">🏛️</span>
+              <div>
+                <strong style="color: ${cfg.primary_color}">Ngày 11:</strong>
+                <span style="color: ${cfg.text_color}"> Di sản & Lịch sử – Lăng Bác & Hoàng Thành</span>
+              </div>
+            </div>
+            <div class="flex items-start p-4 rounded-lg" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+              <span class="text-3xl mr-4">☕</span>
+              <div>
+                <strong style="color: ${cfg.primary_color}">Ngày 12:</strong>
+                <span style="color: ${cfg.text_color}"> Ký ức & Trải nghiệm – Hỏa Lò & Cafe đường tàu</span>
+              </div>
+            </div>
+            <div class="flex items-start p-4 rounded-lg" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+              <span class="text-3xl mr-4">🛍️</span>
+              <div>
+                <strong style="color: ${cfg.primary_color}">Ngày 13:</strong>
+                <span style="color: ${cfg.text_color}"> Mua sắm & Thưởng thức – Chợ Đồng Xuân & Quà tặng</span>
+              </div>
+            </div>
+            <div class="flex items-start p-4 rounded-lg" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+              <span class="text-3xl mr-4">✈️</span>
+              <div>
+                <strong style="color: ${cfg.primary_color}">Ngày 14:</strong>
+                <span style="color: ${cfg.text_color}"> Chuyến bay sớm – Kết thúc hành trình</span>
+              </div>
+            </div>
+          </div>
+        `
+            },
+            {
+                title: "Ngày 10 – Chào Hà Nội",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-6 text-center" style="color: ${cfg.primary_color}">Ngày 10 – Chào Hà Nội (Phố Cổ)</h2>
+          <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🗺️</span> Tham quan
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li>• Hồ Gươm</li>
+                <li>• Phố cổ</li>
+                <li>• Đền Ngọc Sơn</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🍜</span> Ăn uống
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li><strong>Sáng:</strong> Ăn nhẹ tại sân bay</li>
+                <li><strong>Trưa:</strong> Phở Khôi Hói (50 Hàng Vải)</li>
+                <li><strong>Tối:</strong> Bún chả Hàng Quạt (74 Hàng Quạt)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-6 p-6 rounded-lg max-w-4xl mx-auto shadow-md" style="background: ${cfg.card_background}">
+            <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+              <span class="mr-3">🚗</span> Lộ trình
+            </h3>
+            <p class="text-lg" style="color: ${cfg.text_color}">Nội Bài ✈️ Khách sạn ✈️ Hàng Vải ✈️ Phố đi bộ</p>
+          </div>
+        `
+            },
+            {
+                title: "Ngày 11 – Di sản Ba Đình",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-6 text-center" style="color: ${cfg.primary_color}">Ngày 11 – Di sản Ba Đình</h2>
+          <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🏛️</span> Tham quan
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li>• Lăng Chủ tịch</li>
+                <li>• Nhà sàn Bác Hồ</li>
+                <li>• Hoàng Thành Thăng Long</li>
+                <li>• Nhà thờ Lớn</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🍜</span> Ăn uống
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li><strong>Sáng:</strong> Xôi mặn Hà Nội (Gà, pate)</li>
+                <li><strong>Trưa:</strong> Bún đậu mắm tôm (Khu Ba Đình)</li>
+                <li><strong>Tối:</strong> Phở gà Nhà thờ Lớn</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-6 p-6 rounded-lg max-w-4xl mx-auto shadow-md" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+            <p class="flex items-center text-lg" style="color: ${cfg.text_color}">
+              <span class="text-2xl mr-3">⚠️</span>
+              <strong>Ghi chú:</strong> <span class="ml-2">Mặc quần áo dài lịch sự khi vào Lăng</span>
+            </p>
+          </div>
+        `
+            },
+            {
+                title: "Ngày 12 – Trải nghiệm Thủ Đô",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-6 text-center" style="color: ${cfg.primary_color}">Ngày 12 – Trải nghiệm Thủ Đô</h2>
+          <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🏛️</span> Tham quan
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li>• Di tích Nhà tù Hỏa Lò</li>
+                <li>• Cafe đường tàu (Phùng Hưng)</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🍜</span> Ăn uống
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li><strong>Sáng:</strong> Bánh cuốn Thanh Trì</li>
+                <li><strong>Trưa:</strong> Bún thang Cầu Gỗ</li>
+                <li><strong>Tối:</strong> Food tour Chợ đêm phố cổ</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-6 p-6 rounded-lg max-w-4xl mx-auto shadow-md" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+            <p class="flex items-center text-lg" style="color: ${cfg.text_color}">
+              <span class="text-2xl mr-3">⚠️</span>
+              <strong>Lưu ý:</strong> <span class="ml-2">Liên hệ chủ quán Cafe đường tàu để được đón vào</span>
+            </p>
+          </div>
+        `
+            },
+            {
+                title: "Ngày 13 – Mua quà & Chợ Đồng Xuân",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-6 text-center" style="color: ${cfg.primary_color}">Ngày 13 – Mua quà & Chợ Đồng Xuân</h2>
+          <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🛍️</span> Hoạt động
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li>• Chợ Đồng Xuân</li>
+                <li>• Phố Hàng Mã</li>
+                <li>• Hàng Lược</li>
+              </ul>
+              <h3 class="text-2xl font-semibold mt-6 mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🎁</span> Mua quà lưu niệm
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li>• Ô mai</li>
+                <li>• Bánh cốm</li>
+                <li>• Trà sen</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🍜</span> Ăn uống
+              </h3>
+              <ul class="space-y-2" style="color: ${cfg.text_color}">
+                <li><strong>Sáng:</strong> Phở gà / Miến gà</li>
+                <li><strong>Trưa:</strong> Bún riêu cua / Bún cá</li>
+                <li><strong>Tối:</strong> Ăn nhẹ & nghỉ ngơi sớm</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-6 p-6 rounded-lg max-w-4xl mx-auto shadow-md" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+            <p class="flex items-center text-lg" style="color: ${cfg.text_color}">
+              <span class="text-2xl mr-3">🎯</span>
+              <strong>Mục tiêu:</strong> <span class="ml-2">Hoàn tất hành lý trước 21h00</span>
+            </p>
+          </div>
+        `
+            },
+            {
+                title: "Ngày 14 – Về đích",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-8 text-center" style="color: ${cfg.primary_color}">Ngày 14 – Về đích</h2>
+          <div class="max-w-3xl mx-auto">
+            <div class="p-6 rounded-lg shadow-md mb-6" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-6 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">⏰</span> Thời gian biểu
+              </h3>
+              <div class="space-y-4">
+                <div class="flex items-center p-4 rounded" style="background: ${cfg.background_color}">
+                  <span class="text-2xl mr-4">🌙</span>
+                  <div style="color: ${cfg.text_color}">
+                    <strong style="color: ${cfg.primary_color}">02:30</strong> - Thức dậy & Trả phòng
+                  </div>
+                </div>
+                <div class="flex items-center p-4 rounded" style="background: ${cfg.background_color}">
+                  <span class="text-2xl mr-4">🚕</span>
+                  <div style="color: ${cfg.text_color}">
+                    <strong style="color: ${cfg.primary_color}">03:00</strong> - Grab/Taxi ra sân bay Nội Bài
+                  </div>
+                </div>
+                <div class="flex items-center p-4 rounded" style="background: ${cfg.background_color}">
+                  <span class="text-2xl mr-4">✈️</span>
+                  <div style="color: ${cfg.text_color}">
+                    <strong style="color: ${cfg.primary_color}">05:00</strong> - Cất cánh
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}; border-left: 4px solid ${cfg.accent_color}">
+              <p class="flex items-center text-lg" style="color: ${cfg.text_color}">
+                <span class="text-2xl mr-3">⚠️</span>
+                <strong>Lưu ý:</strong> <span class="ml-2">Đặt xe ra sân bay từ tối ngày 13 để đảm bảo giờ giấc</span>
+              </p>
+            </div>
+          </div>
+        `
+            },
+            {
+                title: "Lưu ý quan trọng",
+                content: (cfg) => `
+          <h2 class="text-4xl font-bold mb-8 text-center" style="color: ${cfg.primary_color}">Lưu Ý Quan Trọng (Tips)</h2>
+          <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🌡️</span> Thời tiết
+              </h3>
+              <p style="color: ${cfg.text_color}">Tháng 1 rét lạnh (12–18°C), mang theo áo phao, khăn len</p>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">👕</span> Trang phục
+              </h3>
+              <p style="color: ${cfg.text_color}">Lịch sự khi thăm di tích; Giày thể thao để đi bộ phố cổ</p>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">📱</span> Ứng dụng
+              </h3>
+              <p style="color: ${cfg.text_color}">Ưu tiên Grab/Xanh SM để biết trước giá tiền</p>
+            </div>
+            <div class="p-6 rounded-lg shadow-md" style="background: ${cfg.card_background}">
+              <h3 class="text-2xl font-semibold mb-4 flex items-center" style="color: ${cfg.accent_color}">
+                <span class="mr-3">🚦</span> An toàn
+              </h3>
+              <p style="color: ${cfg.text_color}">Tuân thủ biển báo tại Cafe đường tàu</p>
+            </div>
+          </div>
+        `
+            }
+        ];
+
+        function renderSlide() {
+            const slide = slides[currentSlide];
+            const slideContainer = document.getElementById('slide-container');
+
+            slideContainer.classList.add('slide-exit');
+
+            setTimeout(() => {
+                slideContainer.innerHTML = slide.content(config);
+                slideContainer.classList.remove('slide-exit');
+                slideContainer.classList.add('slide-enter');
+
+                setTimeout(() => {
+                    slideContainer.classList.remove('slide-enter');
+                }, 50);
+            }, 200);
+
+            updateProgressDots();
+            updateNavButtons();
+        }
+
+        function updateProgressDots() {
+            const dotsContainer = document.getElementById('progress-dots');
+            dotsContainer.innerHTML = slides.map((_, index) => `
+        <button 
+          class="progress-dot w-3 h-3 rounded-full transition-all"
+          style="background: ${index === currentSlide ? config.primary_color : '#cbd5e1'}"
+          onclick="goToSlide(${index})"
+          aria-label="Go to slide ${index + 1}"
+        ></button>
+      `).join('');
+        }
+
+        function updateNavButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+
+            prevBtn.style.opacity = currentSlide === 0 ? '0.3' : '1';
+            nextBtn.style.opacity = currentSlide === slides.length - 1 ? '0.3' : '1';
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                renderSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            renderSlide();
+        }
+
+        function renderApp() {
+            const app = document.getElementById('app');
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const baseSize = config.font_size || defaultConfig.font_size;
+
+            app.style.background = config.background_color || defaultConfig.background_color;
+            app.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            app.style.fontSize = `${baseSize}px`;
+
+            app.innerHTML = `
+        <div class="min-h-full flex flex-col p-8">
+          <div class="flex-1 flex items-center justify-center">
+            <div id="slide-container" class="slide w-full max-w-5xl"></div>
+          </div>
+          
+          <div class="mt-8 flex items-center justify-center gap-8">
+            <button 
+              id="prev-btn"
+              class="nav-btn px-6 py-3 rounded-lg font-semibold shadow-lg"
+              style="background: ${config.primary_color}; color: white"
+              onclick="prevSlide()"
+            >
+              ← Trước
+            </button>
+            
+            <div id="progress-dots" class="flex gap-2"></div>
+            
+            <button 
+              id="next-btn"
+              class="nav-btn px-6 py-3 rounded-lg font-semibold shadow-lg"
+              style="background: ${config.primary_color}; color: white"
+              onclick="nextSlide()"
+            >
+              Sau →
+            </button>
+          </div>
+          
+          <div class="mt-6 text-center" style="color: ${config.text_color}">
+            <p class="text-sm opacity-70">Slide ${currentSlide + 1} / ${slides.length}</p>
+          </div>
+        </div>
+      `;
+
+            renderSlide();
+        }
+
+        window.nextSlide = nextSlide;
+        window.prevSlide = prevSlide;
+        window.goToSlide = goToSlide;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        async function onConfigChange(newConfig) {
+            config = { ...config, ...newConfig };
+            renderApp();
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (cfg) => ({
+                    recolorables: [
+                        {
+                            get: () => cfg.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                cfg.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.card_background || defaultConfig.card_background,
+                            set: (value) => {
+                                cfg.card_background = value;
+                                window.elementSdk.setConfig({ card_background: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                cfg.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                cfg.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                cfg.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => cfg.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            cfg.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => cfg.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            cfg.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (cfg) => new Map([
+                    ["main_title", cfg.main_title || defaultConfig.main_title],
+                    ["traveler_name", cfg.traveler_name || defaultConfig.traveler_name],
+                    ["date_range", cfg.date_range || defaultConfig.date_range]
+                ])
+            });
+        }
+
+        renderApp();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9b8bb1ea516c09e7',t:'MTc2NzUzOTc2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
